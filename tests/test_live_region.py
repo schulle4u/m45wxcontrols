@@ -66,6 +66,13 @@ class LiveRegionTests(unittest.TestCase):
             self.region.speak("message")
         self.backend.speak.assert_not_called()
 
+    def test_linux_does_not_require_display_server_handle(self):
+        self.window.GetHandle.return_value = 0
+        with patch.object(module.sys, "platform", "linux"):
+            self.assertTrue(self.region.speak("message"))
+        self.window.GetHandle.assert_not_called()
+        self.backend.speak.assert_called_once()
+
     def test_top_window_is_resolved_each_time(self):
         self.region.speak("first")
         second = Mock()
@@ -113,21 +120,38 @@ class NativeContractTests(unittest.TestCase):
         backend, library = self.linux_backend(1, 1)
         window = Mock()
         window.GetHandle.return_value = 789
+        # Match the SIP voidptr returned by GetGtkWidget, including 64-bit bits.
+        widget_address = 0x123456781234
+        window.GetGtkWidget.return_value = module.wx.siplib.voidptr(widget_address)
         for priority, expected in [(module.Priority.LOW, 1), (module.Priority.HIGH, 2)]:
             backend.speak(window, "Grüße 😀", priority)
             args = library.g_signal_emit_by_name.call_args.args
             self.assertEqual(args[:2], (456, b"notification"))
             self.assertEqual(args[2].value, "Grüße 😀".encode())
             self.assertEqual(args[3].value, expected)
+        backend.get_accessible.assert_called_with(widget_address)
+        window.GetHandle.assert_not_called()
         self.assertTrue(backend.supports_priority)
 
     def test_linux_older_signal_has_no_priority_argument(self):
         backend, library = self.linux_backend(0, 1)
-        backend.speak(Mock(), "message", module.Priority.HIGH)
+        window = Mock()
+        window.GetGtkWidget.return_value = 789
+        backend.speak(window, "message", module.Priority.HIGH)
         args = library.g_signal_emit_by_name.call_args.args
         self.assertEqual(len(args), 3)
         self.assertEqual(args[1], b"announcement")
         self.assertFalse(backend.supports_priority)
+
+    def test_linux_missing_widget_does_not_call_gtk(self):
+        backend, library = self.linux_backend(1, 1)
+        for widget in (None, 0, module.wx.siplib.voidptr(0)):
+            window = Mock()
+            window.GetGtkWidget.return_value = widget
+            with self.assertRaisesRegex(module.LiveRegionError, "no native GTK widget"):
+                backend.speak(window, "message", module.Priority.NORMAL)
+        backend.get_accessible.assert_not_called()
+        library.g_signal_emit_by_name.assert_not_called()
 
     def test_linux_unsupported_atk(self):
         with self.assertRaisesRegex(module.LiveRegionError, "ATK 2.46"):

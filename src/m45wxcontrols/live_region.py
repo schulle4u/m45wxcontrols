@@ -259,7 +259,13 @@ class _LinuxBackend:
         return ctypes.CDLL(path)
 
     def speak(self, window, text, priority):
-        accessible = self.get_accessible(window.GetHandle())
+        # Phoenix GetHandle() returns an XID/wl_surface, unlike C++ wxWidgets.
+        # Only GetGtkWidget() supplies the GtkWidget* required by GTK. SIP wraps
+        # void* in a voidptr object; convert to a pointer-sized Python integer.
+        widget = window.GetGtkWidget()
+        if widget is None or not int(widget):
+            raise LiveRegionError("The wx window has no native GTK widget.")
+        accessible = self.get_accessible(int(widget))
         if not accessible:
             raise LiveRegionError("The wx window has no native ATK accessibility object.")
         encoded = ctypes.c_char_p(text.encode("utf-8"))
@@ -339,7 +345,11 @@ class LiveRegion:
             raise LiveRegionError("A running wx.App is required.")
         # Do not substitute the top window for an explicitly supplied dead parent.
         window = self.parent if self.parent is not None else app.GetTopWindow()
-        if not window or window.IsBeingDeleted() or not window.GetHandle():
+        if not window or window.IsBeingDeleted():
+            raise LiveRegionError("A live wx window with a native handle is required.")
+        # GTK validates its GtkWidget* in the backend. A display-server handle
+        # is neither needed by ATK nor necessarily available on every backend.
+        if not sys.platform.startswith("linux") and not window.GetHandle():
             raise LiveRegionError("A live wx window with a native handle is required.")
         self._get_backend().speak(window, text, priority)
         return True
