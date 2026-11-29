@@ -27,6 +27,7 @@ classifiers = [
 ]
 dependencies = [
   "wxPython>=4.3.0",
+  "pyobjc-framework-Cocoa>=9.0; sys_platform == 'darwin'",
 ]
 
 [project.optional-dependencies]

@@ -75,6 +75,44 @@ The following arguments are available:
 
 Run `python examples/universal_list_demo.py --list-type dataview` (or `auto` / `list`) to try each selection in the demo.
 
+### LiveRegion
+
+Native screen-reader notifications without moving focus. After creating a
+`wx.App` and its main window, call:
+
+```python
+from m45wxcontrols import LiveRegion, Priority, speak
+
+region = LiveRegion(frame)  # Existing wx window; omit to use wx.App.GetTopWindow().
+region.speak("Download complete.")
+region.speak("Connection lost.", priority=Priority.HIGH)
+speak("Changes saved.", priority="low")  # Module-level convenience function.
+```
+
+Call on the wx main thread; from a worker use
+`wx.CallAfter(region.speak, "Download complete.")`.
+`speak` returns `True` after posting, or `False` for blank text. Missing native
+APIs or invalid window lifetimes raise `LiveRegionError`. Successful posting
+does not confirm that a screen reader is connected or that the message was spoken.
+
+| Platform | Native API | Priorities |
+| --- | --- | --- |
+| Windows 10 1709+ | UI Automation `UiaRaiseNotificationEvent` with a server-side provider | High: ImportantAll; low/normal: All |
+| macOS | AppKit `NSAccessibilityAnnouncementRequestedNotification` via PyObjC | Low, medium, high |
+| Linux (wxGTK 3) | ATK `notification` (2.50+) or `announcement` (2.46+) on the window's accessibility object | 2.50+: high/assertive, low and normal/polite; older versions ignore priority |
+
+`region.supports_priority` reports whether high and normal can be distinguished.
+Priorities are requests; each screen reader controls actual queuing and interruption.
+On Linux the desktop AT-SPI accessibility bridge must be enabled; events are
+available to all subscribed AT-SPI clients. ATK below 2.46 is unsupported.
+The macOS PyObjC dependency is installed automatically on macOS; Windows and
+Linux use `ctypes` with system libraries. Importing the module loads no native backend.
+
+Run `python examples/live_region_demo.py` with an active screen reader to try it.
+API references: [Microsoft UI Automation](https://learn.microsoft.com/en-us/windows/win32/api/uiautomationcoreapi/nf-uiautomationcoreapi-uiaraisenotificationevent),
+[Apple announcements](https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Notification/announcementRequested?language=objc),
+and [ATK notifications](https://docs.gtk.org/atk/signal.Object.notification.html).
+
 ## License
 
 MIT License - See LICENSE file for details
