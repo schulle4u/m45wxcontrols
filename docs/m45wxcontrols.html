@@ -162,6 +162,48 @@
 
             </li>
             <li>
+                    <a class="class" href="#LiveRegion">LiveRegion</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#LiveRegion.__init__">LiveRegion</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#LiveRegion.parent">parent</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#LiveRegion.supports_priority">supports_priority</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#LiveRegion.speak">speak</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="class" href="#LiveRegionError">LiveRegionError</a>
+                            <ul class="memberlist">
+                </ul>
+
+            </li>
+            <li>
+                    <a class="class" href="#Priority">Priority</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="variable" href="#Priority.LOW">LOW</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Priority.NORMAL">NORMAL</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Priority.HIGH">HIGH</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="function" href="#speak">speak</a>
+            </li>
+            <li>
                     <a class="class" href="#UniversalListCtrl">UniversalListCtrl</a>
                             <ul class="memberlist">
                         <li>
@@ -313,14 +355,19 @@ m45wxcontrols    </h1>
 </span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.accessible_listbook</span><span class="w"> </span><span class="kn">import</span> <span class="n">AccessibleListbook</span>
 </span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.accessible_spin</span><span class="w"> </span><span class="kn">import</span> <span class="n">AccessibleSpinCtrl</span>
 </span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.custom_text_entry</span><span class="w"> </span><span class="kn">import</span> <span class="n">CustomTextEntryDialog</span>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.universal_list</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniversalListCtrl</span>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>    <span class="s2">"AccessibleListbook"</span><span class="p">,</span>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>    <span class="s2">"AccessibleSpinCtrl"</span><span class="p">,</span>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>    <span class="s2">"CustomTextEntryDialog"</span><span class="p">,</span>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>    <span class="s2">"UniversalListCtrl"</span><span class="p">,</span>
-</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a><span class="p">]</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.live_region</span><span class="w"> </span><span class="kn">import</span> <span class="n">LiveRegion</span><span class="p">,</span> <span class="n">LiveRegionError</span><span class="p">,</span> <span class="n">Priority</span><span class="p">,</span> <span class="n">speak</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.universal_list</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniversalListCtrl</span>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>    <span class="s2">"AccessibleListbook"</span><span class="p">,</span>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>    <span class="s2">"AccessibleSpinCtrl"</span><span class="p">,</span>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>    <span class="s2">"CustomTextEntryDialog"</span><span class="p">,</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>    <span class="s2">"LiveRegion"</span><span class="p">,</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>    <span class="s2">"LiveRegionError"</span><span class="p">,</span>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>    <span class="s2">"Priority"</span><span class="p">,</span>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>    <span class="s2">"speak"</span><span class="p">,</span>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>    <span class="s2">"UniversalListCtrl"</span><span class="p">,</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="p">]</span>
 </span></pre></div>
 
 
@@ -2152,6 +2199,330 @@ callers to provide custom OK and Cancel labels.</p>
 
 
                             </div>
+                </section>
+                <section id="LiveRegion">
+                            <input id="LiveRegion-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">LiveRegion</span>:
+
+                <label class="view-source-button" for="LiveRegion-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#LiveRegion"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="LiveRegion-280"><a href="#LiveRegion-280"><span class="linenos">280</span></a><span class="k">class</span><span class="w"> </span><span class="nc">LiveRegion</span><span class="p">:</span>
+</span><span id="LiveRegion-281"><a href="#LiveRegion-281"><span class="linenos">281</span></a><span class="w">    </span><span class="sd">"""Send native accessibility notifications without moving keyboard focus.</span>
+</span><span id="LiveRegion-282"><a href="#LiveRegion-282"><span class="linenos">282</span></a>
+</span><span id="LiveRegion-283"><a href="#LiveRegion-283"><span class="linenos">283</span></a><span class="sd">    Args:</span>
+</span><span id="LiveRegion-284"><a href="#LiveRegion-284"><span class="linenos">284</span></a><span class="sd">        parent: Existing wx window used as the event source. If omitted, the</span>
+</span><span id="LiveRegion-285"><a href="#LiveRegion-285"><span class="linenos">285</span></a><span class="sd">            current application's top window is resolved for each call.</span>
+</span><span id="LiveRegion-286"><a href="#LiveRegion-286"><span class="linenos">286</span></a>
+</span><span id="LiveRegion-287"><a href="#LiveRegion-287"><span class="linenos">287</span></a><span class="sd">    A running wx application and a live native window are required. Backends</span>
+</span><span id="LiveRegion-288"><a href="#LiveRegion-288"><span class="linenos">288</span></a><span class="sd">    are loaded lazily, so importing this module has no native side effects.</span>
+</span><span id="LiveRegion-289"><a href="#LiveRegion-289"><span class="linenos">289</span></a><span class="sd">    Unsupported platforms, missing libraries and native failures raise</span>
+</span><span id="LiveRegion-290"><a href="#LiveRegion-290"><span class="linenos">290</span></a><span class="sd">    :class:`LiveRegionError`. Delivery is controlled by each screen reader;</span>
+</span><span id="LiveRegion-291"><a href="#LiveRegion-291"><span class="linenos">291</span></a><span class="sd">    successful posting does not guarantee speech or imply a connected reader.</span>
+</span><span id="LiveRegion-292"><a href="#LiveRegion-292"><span class="linenos">292</span></a><span class="sd">    """</span>
+</span><span id="LiveRegion-293"><a href="#LiveRegion-293"><span class="linenos">293</span></a>
+</span><span id="LiveRegion-294"><a href="#LiveRegion-294"><span class="linenos">294</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span id="LiveRegion-295"><a href="#LiveRegion-295"><span class="linenos">295</span></a>        <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">wx</span><span class="o">.</span><span class="n">Window</span><span class="p">):</span>
+</span><span id="LiveRegion-296"><a href="#LiveRegion-296"><span class="linenos">296</span></a>            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"parent must be a wx.Window or None"</span><span class="p">)</span>
+</span><span id="LiveRegion-297"><a href="#LiveRegion-297"><span class="linenos">297</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="o">=</span> <span class="n">parent</span>
+</span><span id="LiveRegion-298"><a href="#LiveRegion-298"><span class="linenos">298</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="LiveRegion-299"><a href="#LiveRegion-299"><span class="linenos">299</span></a>
+</span><span id="LiveRegion-300"><a href="#LiveRegion-300"><span class="linenos">300</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_get_backend</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="LiveRegion-301"><a href="#LiveRegion-301"><span class="linenos">301</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">wx</span><span class="o">.</span><span class="n">IsMainThread</span><span class="p">():</span>
+</span><span id="LiveRegion-302"><a href="#LiveRegion-302"><span class="linenos">302</span></a>            <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="s2">"Call LiveRegion on the wx main thread (use wx.CallAfter)."</span><span class="p">)</span>
+</span><span id="LiveRegion-303"><a href="#LiveRegion-303"><span class="linenos">303</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="LiveRegion-304"><a href="#LiveRegion-304"><span class="linenos">304</span></a>            <span class="k">try</span><span class="p">:</span>
+</span><span id="LiveRegion-305"><a href="#LiveRegion-305"><span class="linenos">305</span></a>                <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">"win32"</span><span class="p">:</span>
+</span><span id="LiveRegion-306"><a href="#LiveRegion-306"><span class="linenos">306</span></a>                    <span class="n">backend</span> <span class="o">=</span> <span class="n">_WindowsBackend</span><span class="p">()</span>
+</span><span id="LiveRegion-307"><a href="#LiveRegion-307"><span class="linenos">307</span></a>                <span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">"darwin"</span><span class="p">:</span>
+</span><span id="LiveRegion-308"><a href="#LiveRegion-308"><span class="linenos">308</span></a>                    <span class="n">backend</span> <span class="o">=</span> <span class="n">_MacBackend</span><span class="p">()</span>
+</span><span id="LiveRegion-309"><a href="#LiveRegion-309"><span class="linenos">309</span></a>                <span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"linux"</span><span class="p">):</span>
+</span><span id="LiveRegion-310"><a href="#LiveRegion-310"><span class="linenos">310</span></a>                    <span class="n">backend</span> <span class="o">=</span> <span class="n">_LinuxBackend</span><span class="p">()</span>
+</span><span id="LiveRegion-311"><a href="#LiveRegion-311"><span class="linenos">311</span></a>                <span class="k">else</span><span class="p">:</span>
+</span><span id="LiveRegion-312"><a href="#LiveRegion-312"><span class="linenos">312</span></a>                    <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported platform: </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="LiveRegion-313"><a href="#LiveRegion-313"><span class="linenos">313</span></a>            <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">ImportError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+</span><span id="LiveRegion-314"><a href="#LiveRegion-314"><span class="linenos">314</span></a>                <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Native announcements are unavailable: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+</span><span id="LiveRegion-315"><a href="#LiveRegion-315"><span class="linenos">315</span></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span> <span class="o">=</span> <span class="n">backend</span>
+</span><span id="LiveRegion-316"><a href="#LiveRegion-316"><span class="linenos">316</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span>
+</span><span id="LiveRegion-317"><a href="#LiveRegion-317"><span class="linenos">317</span></a>
+</span><span id="LiveRegion-318"><a href="#LiveRegion-318"><span class="linenos">318</span></a>    <span class="nd">@property</span>
+</span><span id="LiveRegion-319"><a href="#LiveRegion-319"><span class="linenos">319</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">supports_priority</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="LiveRegion-320"><a href="#LiveRegion-320"><span class="linenos">320</span></a><span class="w">        </span><span class="sd">"""Whether the backend distinguishes high from normal urgency.</span>
+</span><span id="LiveRegion-321"><a href="#LiveRegion-321"><span class="linenos">321</span></a>
+</span><span id="LiveRegion-322"><a href="#LiveRegion-322"><span class="linenos">322</span></a><span class="sd">        Windows and Linux map low to normal; macOS has three distinct levels.</span>
+</span><span id="LiveRegion-323"><a href="#LiveRegion-323"><span class="linenos">323</span></a><span class="sd">        ATK 2.46–2.49 accepts announcements but ignores the requested priority.</span>
+</span><span id="LiveRegion-324"><a href="#LiveRegion-324"><span class="linenos">324</span></a><span class="sd">        """</span>
+</span><span id="LiveRegion-325"><a href="#LiveRegion-325"><span class="linenos">325</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">supports_priority</span>
+</span><span id="LiveRegion-326"><a href="#LiveRegion-326"><span class="linenos">326</span></a>
+</span><span id="LiveRegion-327"><a href="#LiveRegion-327"><span class="linenos">327</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="n">Priority</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">):</span>
+</span><span id="LiveRegion-328"><a href="#LiveRegion-328"><span class="linenos">328</span></a><span class="w">        </span><span class="sd">"""Post text with ``low``, ``normal`` or ``high`` urgency.</span>
+</span><span id="LiveRegion-329"><a href="#LiveRegion-329"><span class="linenos">329</span></a>
+</span><span id="LiveRegion-330"><a href="#LiveRegion-330"><span class="linenos">330</span></a><span class="sd">        Returns True after posting, or False for empty/whitespace-only text.</span>
+</span><span id="LiveRegion-331"><a href="#LiveRegion-331"><span class="linenos">331</span></a><span class="sd">        Invalid arguments raise TypeError/ValueError. Native errors raise</span>
+</span><span id="LiveRegion-332"><a href="#LiveRegion-332"><span class="linenos">332</span></a><span class="sd">        LiveRegionError. The return value does not confirm audible delivery.</span>
+</span><span id="LiveRegion-333"><a href="#LiveRegion-333"><span class="linenos">333</span></a><span class="sd">        Call from the wx main thread, after the source window is created.</span>
+</span><span id="LiveRegion-334"><a href="#LiveRegion-334"><span class="linenos">334</span></a><span class="sd">        """</span>
+</span><span id="LiveRegion-335"><a href="#LiveRegion-335"><span class="linenos">335</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+</span><span id="LiveRegion-336"><a href="#LiveRegion-336"><span class="linenos">336</span></a>            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"text must be a string"</span><span class="p">)</span>
+</span><span id="LiveRegion-337"><a href="#LiveRegion-337"><span class="linenos">337</span></a>        <span class="k">if</span> <span class="s2">"</span><span class="se">\0</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+</span><span id="LiveRegion-338"><a href="#LiveRegion-338"><span class="linenos">338</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"text must not contain NUL characters"</span><span class="p">)</span>
+</span><span id="LiveRegion-339"><a href="#LiveRegion-339"><span class="linenos">339</span></a>        <span class="n">priority</span> <span class="o">=</span> <span class="n">Priority</span><span class="p">(</span><span class="n">priority</span><span class="p">)</span>
+</span><span id="LiveRegion-340"><a href="#LiveRegion-340"><span class="linenos">340</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+</span><span id="LiveRegion-341"><a href="#LiveRegion-341"><span class="linenos">341</span></a>            <span class="k">return</span> <span class="kc">False</span>
+</span><span id="LiveRegion-342"><a href="#LiveRegion-342"><span class="linenos">342</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">wx</span><span class="o">.</span><span class="n">IsMainThread</span><span class="p">():</span>
+</span><span id="LiveRegion-343"><a href="#LiveRegion-343"><span class="linenos">343</span></a>            <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="s2">"Call speak on the wx main thread (use wx.CallAfter)."</span><span class="p">)</span>
+</span><span id="LiveRegion-344"><a href="#LiveRegion-344"><span class="linenos">344</span></a>        <span class="n">app</span> <span class="o">=</span> <span class="n">wx</span><span class="o">.</span><span class="n">GetApp</span><span class="p">()</span>
+</span><span id="LiveRegion-345"><a href="#LiveRegion-345"><span class="linenos">345</span></a>        <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="LiveRegion-346"><a href="#LiveRegion-346"><span class="linenos">346</span></a>            <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="s2">"A running wx.App is required."</span><span class="p">)</span>
+</span><span id="LiveRegion-347"><a href="#LiveRegion-347"><span class="linenos">347</span></a>        <span class="c1"># Do not substitute the top window for an explicitly supplied dead parent.</span>
+</span><span id="LiveRegion-348"><a href="#LiveRegion-348"><span class="linenos">348</span></a>        <span class="n">window</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">app</span><span class="o">.</span><span class="n">GetTopWindow</span><span class="p">()</span>
+</span><span id="LiveRegion-349"><a href="#LiveRegion-349"><span class="linenos">349</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">window</span> <span class="ow">or</span> <span class="n">window</span><span class="o">.</span><span class="n">IsBeingDeleted</span><span class="p">():</span>
+</span><span id="LiveRegion-350"><a href="#LiveRegion-350"><span class="linenos">350</span></a>            <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="s2">"A live wx window with a native handle is required."</span><span class="p">)</span>
+</span><span id="LiveRegion-351"><a href="#LiveRegion-351"><span class="linenos">351</span></a>        <span class="c1"># GTK validates its GtkWidget* in the backend. A display-server handle</span>
+</span><span id="LiveRegion-352"><a href="#LiveRegion-352"><span class="linenos">352</span></a>        <span class="c1"># is neither needed by ATK nor necessarily available on every backend.</span>
+</span><span id="LiveRegion-353"><a href="#LiveRegion-353"><span class="linenos">353</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"linux"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">window</span><span class="o">.</span><span class="n">GetHandle</span><span class="p">():</span>
+</span><span id="LiveRegion-354"><a href="#LiveRegion-354"><span class="linenos">354</span></a>            <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="s2">"A live wx window with a native handle is required."</span><span class="p">)</span>
+</span><span id="LiveRegion-355"><a href="#LiveRegion-355"><span class="linenos">355</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">speak</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">priority</span><span class="p">)</span>
+</span><span id="LiveRegion-356"><a href="#LiveRegion-356"><span class="linenos">356</span></a>        <span class="k">return</span> <span class="kc">True</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Send native accessibility notifications without moving keyboard focus.</p>
+
+<p>Args:
+    parent: Existing wx window used as the event source. If omitted, the
+        current application's top window is resolved for each call.</p>
+
+<p>A running wx application and a live native window are required. Backends
+are loaded lazily, so importing this module has no native side effects.
+Unsupported platforms, missing libraries and native failures raise
+<code><a href="#LiveRegionError">LiveRegionError</a></code>. Delivery is controlled by each screen reader;
+successful posting does not guarantee speech or imply a connected reader.</p>
+</div>
+
+
+                            <div id="LiveRegion.__init__" class="classattr">
+                                        <input id="LiveRegion.__init__-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="name">LiveRegion</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">parent</span><span class="o">=</span><span class="kc">None</span></span>)</span>
+
+                <label class="view-source-button" for="LiveRegion.__init__-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#LiveRegion.__init__"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="LiveRegion.__init__-294"><a href="#LiveRegion.__init__-294"><span class="linenos">294</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span id="LiveRegion.__init__-295"><a href="#LiveRegion.__init__-295"><span class="linenos">295</span></a>        <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">wx</span><span class="o">.</span><span class="n">Window</span><span class="p">):</span>
+</span><span id="LiveRegion.__init__-296"><a href="#LiveRegion.__init__-296"><span class="linenos">296</span></a>            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"parent must be a wx.Window or None"</span><span class="p">)</span>
+</span><span id="LiveRegion.__init__-297"><a href="#LiveRegion.__init__-297"><span class="linenos">297</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="o">=</span> <span class="n">parent</span>
+</span><span id="LiveRegion.__init__-298"><a href="#LiveRegion.__init__-298"><span class="linenos">298</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span> <span class="o">=</span> <span class="kc">None</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="LiveRegion.parent" class="classattr">
+                                <div class="attr variable">
+            <span class="name">parent</span>
+
+        
+    </div>
+    <a class="headerlink" href="#LiveRegion.parent"></a>
+    
+    
+
+                            </div>
+                            <div id="LiveRegion.supports_priority" class="classattr">
+                                        <input id="LiveRegion.supports_priority-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr variable">
+            <span class="name">supports_priority</span>
+
+                <label class="view-source-button" for="LiveRegion.supports_priority-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#LiveRegion.supports_priority"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="LiveRegion.supports_priority-318"><a href="#LiveRegion.supports_priority-318"><span class="linenos">318</span></a>    <span class="nd">@property</span>
+</span><span id="LiveRegion.supports_priority-319"><a href="#LiveRegion.supports_priority-319"><span class="linenos">319</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">supports_priority</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="LiveRegion.supports_priority-320"><a href="#LiveRegion.supports_priority-320"><span class="linenos">320</span></a><span class="w">        </span><span class="sd">"""Whether the backend distinguishes high from normal urgency.</span>
+</span><span id="LiveRegion.supports_priority-321"><a href="#LiveRegion.supports_priority-321"><span class="linenos">321</span></a>
+</span><span id="LiveRegion.supports_priority-322"><a href="#LiveRegion.supports_priority-322"><span class="linenos">322</span></a><span class="sd">        Windows and Linux map low to normal; macOS has three distinct levels.</span>
+</span><span id="LiveRegion.supports_priority-323"><a href="#LiveRegion.supports_priority-323"><span class="linenos">323</span></a><span class="sd">        ATK 2.46–2.49 accepts announcements but ignores the requested priority.</span>
+</span><span id="LiveRegion.supports_priority-324"><a href="#LiveRegion.supports_priority-324"><span class="linenos">324</span></a><span class="sd">        """</span>
+</span><span id="LiveRegion.supports_priority-325"><a href="#LiveRegion.supports_priority-325"><span class="linenos">325</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">supports_priority</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Whether the backend distinguishes high from normal urgency.</p>
+
+<p>Windows and Linux map low to normal; macOS has three distinct levels.
+ATK 2.46–2.49 accepts announcements but ignores the requested priority.</p>
+</div>
+
+
+                            </div>
+                            <div id="LiveRegion.speak" class="classattr">
+                                        <input id="LiveRegion.speak-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">speak</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">text</span>, </span><span class="param"><span class="n">priority</span><span class="o">=&lt;</span><span class="n"><a href="#Priority.NORMAL">Priority.NORMAL</a></span><span class="p">:</span> <span class="s1">'normal'</span><span class="o">&gt;</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="LiveRegion.speak-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#LiveRegion.speak"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="LiveRegion.speak-327"><a href="#LiveRegion.speak-327"><span class="linenos">327</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="n">Priority</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">):</span>
+</span><span id="LiveRegion.speak-328"><a href="#LiveRegion.speak-328"><span class="linenos">328</span></a><span class="w">        </span><span class="sd">"""Post text with ``low``, ``normal`` or ``high`` urgency.</span>
+</span><span id="LiveRegion.speak-329"><a href="#LiveRegion.speak-329"><span class="linenos">329</span></a>
+</span><span id="LiveRegion.speak-330"><a href="#LiveRegion.speak-330"><span class="linenos">330</span></a><span class="sd">        Returns True after posting, or False for empty/whitespace-only text.</span>
+</span><span id="LiveRegion.speak-331"><a href="#LiveRegion.speak-331"><span class="linenos">331</span></a><span class="sd">        Invalid arguments raise TypeError/ValueError. Native errors raise</span>
+</span><span id="LiveRegion.speak-332"><a href="#LiveRegion.speak-332"><span class="linenos">332</span></a><span class="sd">        LiveRegionError. The return value does not confirm audible delivery.</span>
+</span><span id="LiveRegion.speak-333"><a href="#LiveRegion.speak-333"><span class="linenos">333</span></a><span class="sd">        Call from the wx main thread, after the source window is created.</span>
+</span><span id="LiveRegion.speak-334"><a href="#LiveRegion.speak-334"><span class="linenos">334</span></a><span class="sd">        """</span>
+</span><span id="LiveRegion.speak-335"><a href="#LiveRegion.speak-335"><span class="linenos">335</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+</span><span id="LiveRegion.speak-336"><a href="#LiveRegion.speak-336"><span class="linenos">336</span></a>            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"text must be a string"</span><span class="p">)</span>
+</span><span id="LiveRegion.speak-337"><a href="#LiveRegion.speak-337"><span class="linenos">337</span></a>        <span class="k">if</span> <span class="s2">"</span><span class="se">\0</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+</span><span id="LiveRegion.speak-338"><a href="#LiveRegion.speak-338"><span class="linenos">338</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"text must not contain NUL characters"</span><span class="p">)</span>
+</span><span id="LiveRegion.speak-339"><a href="#LiveRegion.speak-339"><span class="linenos">339</span></a>        <span class="n">priority</span> <span class="o">=</span> <span class="n">Priority</span><span class="p">(</span><span class="n">priority</span><span class="p">)</span>
+</span><span id="LiveRegion.speak-340"><a href="#LiveRegion.speak-340"><span class="linenos">340</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+</span><span id="LiveRegion.speak-341"><a href="#LiveRegion.speak-341"><span class="linenos">341</span></a>            <span class="k">return</span> <span class="kc">False</span>
+</span><span id="LiveRegion.speak-342"><a href="#LiveRegion.speak-342"><span class="linenos">342</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">wx</span><span class="o">.</span><span class="n">IsMainThread</span><span class="p">():</span>
+</span><span id="LiveRegion.speak-343"><a href="#LiveRegion.speak-343"><span class="linenos">343</span></a>            <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="s2">"Call speak on the wx main thread (use wx.CallAfter)."</span><span class="p">)</span>
+</span><span id="LiveRegion.speak-344"><a href="#LiveRegion.speak-344"><span class="linenos">344</span></a>        <span class="n">app</span> <span class="o">=</span> <span class="n">wx</span><span class="o">.</span><span class="n">GetApp</span><span class="p">()</span>
+</span><span id="LiveRegion.speak-345"><a href="#LiveRegion.speak-345"><span class="linenos">345</span></a>        <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="LiveRegion.speak-346"><a href="#LiveRegion.speak-346"><span class="linenos">346</span></a>            <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="s2">"A running wx.App is required."</span><span class="p">)</span>
+</span><span id="LiveRegion.speak-347"><a href="#LiveRegion.speak-347"><span class="linenos">347</span></a>        <span class="c1"># Do not substitute the top window for an explicitly supplied dead parent.</span>
+</span><span id="LiveRegion.speak-348"><a href="#LiveRegion.speak-348"><span class="linenos">348</span></a>        <span class="n">window</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">app</span><span class="o">.</span><span class="n">GetTopWindow</span><span class="p">()</span>
+</span><span id="LiveRegion.speak-349"><a href="#LiveRegion.speak-349"><span class="linenos">349</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">window</span> <span class="ow">or</span> <span class="n">window</span><span class="o">.</span><span class="n">IsBeingDeleted</span><span class="p">():</span>
+</span><span id="LiveRegion.speak-350"><a href="#LiveRegion.speak-350"><span class="linenos">350</span></a>            <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="s2">"A live wx window with a native handle is required."</span><span class="p">)</span>
+</span><span id="LiveRegion.speak-351"><a href="#LiveRegion.speak-351"><span class="linenos">351</span></a>        <span class="c1"># GTK validates its GtkWidget* in the backend. A display-server handle</span>
+</span><span id="LiveRegion.speak-352"><a href="#LiveRegion.speak-352"><span class="linenos">352</span></a>        <span class="c1"># is neither needed by ATK nor necessarily available on every backend.</span>
+</span><span id="LiveRegion.speak-353"><a href="#LiveRegion.speak-353"><span class="linenos">353</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"linux"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">window</span><span class="o">.</span><span class="n">GetHandle</span><span class="p">():</span>
+</span><span id="LiveRegion.speak-354"><a href="#LiveRegion.speak-354"><span class="linenos">354</span></a>            <span class="k">raise</span> <span class="n">LiveRegionError</span><span class="p">(</span><span class="s2">"A live wx window with a native handle is required."</span><span class="p">)</span>
+</span><span id="LiveRegion.speak-355"><a href="#LiveRegion.speak-355"><span class="linenos">355</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">speak</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">priority</span><span class="p">)</span>
+</span><span id="LiveRegion.speak-356"><a href="#LiveRegion.speak-356"><span class="linenos">356</span></a>        <span class="k">return</span> <span class="kc">True</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Post text with <code>low</code>, <code>normal</code> or <code>high</code> urgency.</p>
+
+<p>Returns True after posting, or False for empty/whitespace-only text.
+Invalid arguments raise TypeError/ValueError. Native errors raise
+LiveRegionError. The return value does not confirm audible delivery.
+Call from the wx main thread, after the source window is created.</p>
+</div>
+
+
+                            </div>
+                </section>
+                <section id="LiveRegionError">
+                            <input id="LiveRegionError-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">LiveRegionError</span><wbr>(<span class="base">builtins.RuntimeError</span>):
+
+                <label class="view-source-button" for="LiveRegionError-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#LiveRegionError"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="LiveRegionError-28"><a href="#LiveRegionError-28"><span class="linenos">28</span></a><span class="k">class</span><span class="w"> </span><span class="nc">LiveRegionError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+</span><span id="LiveRegionError-29"><a href="#LiveRegionError-29"><span class="linenos">29</span></a><span class="w">    </span><span class="sd">"""The native announcement API is unavailable or rejected a notification."""</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>The native announcement API is unavailable or rejected a notification.</p>
+</div>
+
+
+                </section>
+                <section id="Priority">
+                            <input id="Priority-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">Priority</span><wbr>(<span class="base">builtins.str</span>, <span class="base">enum.Enum</span>):
+
+                <label class="view-source-button" for="Priority-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Priority"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Priority-20"><a href="#Priority-20"><span class="linenos">20</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Priority</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Enum</span><span class="p">):</span>
+</span><span id="Priority-21"><a href="#Priority-21"><span class="linenos">21</span></a><span class="w">    </span><span class="sd">"""Requested urgency. The screen reader ultimately controls presentation."""</span>
+</span><span id="Priority-22"><a href="#Priority-22"><span class="linenos">22</span></a>
+</span><span id="Priority-23"><a href="#Priority-23"><span class="linenos">23</span></a>    <span class="n">LOW</span> <span class="o">=</span> <span class="s2">"low"</span>
+</span><span id="Priority-24"><a href="#Priority-24"><span class="linenos">24</span></a>    <span class="n">NORMAL</span> <span class="o">=</span> <span class="s2">"normal"</span>
+</span><span id="Priority-25"><a href="#Priority-25"><span class="linenos">25</span></a>    <span class="n">HIGH</span> <span class="o">=</span> <span class="s2">"high"</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Requested urgency. The screen reader ultimately controls presentation.</p>
+</div>
+
+
+                            <div id="Priority.LOW" class="classattr">
+                                <div class="attr variable">
+            <span class="name">LOW</span>        =
+<span class="default_value">&lt;<a href="#Priority.LOW">Priority.LOW</a>: &#39;low&#39;&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Priority.LOW"></a>
+    
+    
+
+                            </div>
+                            <div id="Priority.NORMAL" class="classattr">
+                                <div class="attr variable">
+            <span class="name">NORMAL</span>        =
+<span class="default_value">&lt;<a href="#Priority.NORMAL">Priority.NORMAL</a>: &#39;normal&#39;&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Priority.NORMAL"></a>
+    
+    
+
+                            </div>
+                            <div id="Priority.HIGH" class="classattr">
+                                <div class="attr variable">
+            <span class="name">HIGH</span>        =
+<span class="default_value">&lt;<a href="#Priority.HIGH">Priority.HIGH</a>: &#39;high&#39;&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Priority.HIGH"></a>
+    
+    
+
+                            </div>
+                </section>
+                <section id="speak">
+                            <input id="speak-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">speak</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">text</span>, </span><span class="param"><span class="n">priority</span><span class="o">=&lt;</span><span class="n"><a href="#Priority.NORMAL">Priority.NORMAL</a></span><span class="p">:</span> <span class="s1">'normal'</span><span class="o">&gt;</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="speak-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#speak"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="speak-362"><a href="#speak-362"><span class="linenos">362</span></a><span class="k">def</span><span class="w"> </span><span class="nf">speak</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="n">Priority</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">):</span>
+</span><span id="speak-363"><a href="#speak-363"><span class="linenos">363</span></a><span class="w">    </span><span class="sd">"""Announce using the current wx.App top window; see :meth:`LiveRegion.speak`."""</span>
+</span><span id="speak-364"><a href="#speak-364"><span class="linenos">364</span></a>    <span class="k">return</span> <span class="n">_default_region</span><span class="o">.</span><span class="n">speak</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">priority</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Announce using the current wx.App top window; see <code><a href="#LiveRegion.speak">LiveRegion.speak()</a></code>.</p>
+</div>
+
+
                 </section>
                 <section id="UniversalListCtrl">
                             <input id="UniversalListCtrl-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
