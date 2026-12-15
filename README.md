@@ -5,7 +5,13 @@ This package contains custom wrappers for existing wxPython controls, primarily 
 
 ## Installation
 
-Until official PyPI packages are available, Grab the latest whl from the releases page and install it into your project environment. Then import one of the provided controls, e.g.: 
+This package needs Python 3.11 or higher (compatible with Python 3.15+). Install into your project environment: 
+
+```
+pip install m45wxcontrols
+```
+
+Then import one of the provided controls, e.g.: 
 
 ```
 from m45wxcontrols import AccessibleListbook, AccessibleSpinCtrl, UniversalListCtrl
